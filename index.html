@@ -25,8 +25,6 @@ body{background-color:var(--paper);background-image:linear-gradient(var(--rule2)
 .hero{margin-bottom:28px}
 .sono-wrap{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
 #sono{display:block;width:100%;height:clamp(220px,32vw,340px)}
-.hz{position:absolute;left:14px;font-size:12px;color:var(--muted);background:rgba(251,252,253,.9);padding:0 5px;border-radius:4px;pointer-events:none}
-.hz-top{top:10px}.hz-mid{top:50%;transform:translateY(-50%)}.hz-bot{bottom:10px}
 .hero-foot{display:flex;gap:20px 32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
 .lead{font-family:var(--display);font-size:clamp(20px,2.3vw,27px);line-height:1.28;font-weight:500;letter-spacing:-.012em;max-width:36ch;margin:0}
 .hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -129,7 +127,6 @@ kbd{font-family:var(--body);font-size:12px;border:1px solid var(--rule);border-b
     <h1 id="title" class="sr-only">Vocal Effect Lab</h1>
     <div class="sono-wrap">
       <canvas id="sono" role="img" aria-label="Live spectrogram. Before anything plays, it shows the words Vocal Effect Lab drawn as sound."></canvas>
-      <span class="hz hz-top">11 kHz</span><span class="hz hz-mid">5.5 kHz</span><span class="hz hz-bot">0 Hz</span>
     </div>
     <div class="hero-foot">
       <p class="lead">This title is a sound. Play it and the spectrogram draws it again. Then record your voice and watch what each effect does to it.</p>
