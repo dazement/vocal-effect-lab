@@ -206,7 +206,7 @@ kbd{font-family:var(--body);font-size:12px;border:1px solid var(--rule);border-b
         <div><b>Pitch shift</b> — a time-varying delay line. Reading the buffer with a delay that shrinks at rate (r−1) per sample plays it r× faster (Doppler) without changing duration; two read heads cross-faded with sin² windows hide the wrap-around. r = 2<sup>semitones/12</sup>.</div>
         <div><b>Harmonizer</b> — extra pitch-shifted copies of the voice. Intervals are <i>diatonic</i>: a “3rd above” is 3 or 4 semitones depending on where you are in the key, just like a real backing singer.</div>
         <div><b>Vocoder</b> — 18-band filter bank. Each band’s envelope |x<sub>k</sub>(t)| * h<sub>LP</sub> (rectify + low-pass) modulates the same band of a sawtooth carrier that follows your corrected pitch. The carrier gets your voice’s <i>spectral envelope</i> (formants) → talking synth.</div>
-        <div><b>EQ</b> — 7 cascaded biquads (RBJ cookbook). Cascading multiplies the transfer functions, so their dB responses add — that is the orange curve.</div>
+        <div><b>EQ</b> — 7 cascaded biquads (RBJ cookbook). Cascading multiplies the transfer functions, so their dB responses add — that is the pink curve.</div>
         <div><b>Compressor</b> — a non-linear gain computer: above the threshold T, output level rises only 1/R dB per input dB. Evens out loud/quiet syllables; makeup gain restores loudness.</div>
         <div><b>Distortion</b> — memoryless non-linearity <code>y = tanh(k·x)</code>. Non-linear ⇒ new harmonics appear that were not in the input (an LTI system can never do this).</div>
         <div><b>Lo-fi / bit-crusher</b> — re-quantization to B bits (noise ≈ 6.02·B dB below full scale) and sample-and-hold decimation by M <i>without</i> an anti-alias filter ⇒ new sample rate fs/M, so everything above fs/2M <b>aliases</b> back. Watch the output spectrum!</div>
@@ -1022,7 +1022,7 @@ const FX=[
     {sel:1,label:'Key',k:'key',opts:NOTE_NAMES.map((n,i)=>[i,n])},
     {sel:1,label:'Scale',k:'scale',opts:[[0,'Chromatic (all 12)'],[1,'Major'],[2,'Minor'],[3,'Minor pentatonic'],[4,'Major pentatonic']]},
     {label:'Retune speed',min:0,max:400,step:1,k:'retune',fmt:v=>v<1?'0 ms (hard)':Math.round(v)+' ms'}],
-   extra:'<canvas id="pitchCv"></canvas><div class="small"><span class="muted">gray = sung pitch · orange = output pitch</span> &nbsp; <span class="meter" id="pitchRead">—</span></div>'},
+   extra:'<canvas id="pitchCv"></canvas><div class="small"><span class="muted">teal = sung pitch · pink = corrected output pitch</span> &nbsp; <span class="meter" id="pitchRead">—</span></div>'},
   {title:'Pitch shift', tag:'r = 2^(n/12)', desc:'Granular delay-line shifter — keeps the timing.', items:[
     {label:'Semitones',min:-12,max:12,step:1,k:'pitch',fmt:v=>(v>0?'+':'')+v+' st'}]},
   {title:'Harmonizer', tag:'diatonic voices', desc:'Adds backing voices in the key set above (chromatic → uses major).', items:[
